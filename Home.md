@@ -12,7 +12,7 @@
 
 The Burro 2D Game Engine will be a simple game engine written in C.  It intends to provide functionality simiar to that of the old Game Boy Advance.  It is intended to run on systems that provide the GNOME SDK, which includes most GNU/Linux systems, and possibly Microsoft Windows.
 
-There is no need for another game engine, of course.  There are a bizillion perfectly acceptable game engines out there.  The purpose of this project is to learn a bit about the GNOME and GNU stack, and to try to help others find there way around the [Gnome SDK](http://developer.gnome.org/platform-overview/stable/).
+There is no need for another game engine, of course.  There are a bizillion perfectly acceptable game engines out there.  The purpose of this project is to learn a bit about the GNOME and GNU stack, and to try to help others find their way around the [Gnome SDK](http://developer.gnome.org/platform-overview/stable/).
 
 ## Intended Features
 * 2D only
