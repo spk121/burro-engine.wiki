@@ -25,7 +25,7 @@ The **gst-inspect** command-line utility will list the pre-made elements availab
 
 So, lets see what formats **alsa** is expecting.  I type `gst-inspect alsasink` to see what it can do.
 
-> Pad Templates:
+> `Pad Templates:
 >   SINK template: 'sink'
 >     Availability: Always
 >     Capabilities:
@@ -42,6 +42,6 @@ So, lets see what formats **alsa** is expecting.  I type `gst-inspect alsasink` 
 >                   width: 8
 >                   depth: 8
 >                    rate: [ 1, 2147483647 ]
->                channels: [ 1, 2147483647 ]
+>                channels: [ 1, 2147483647 ]`
 
 
