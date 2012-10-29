@@ -25,23 +25,21 @@ The **gst-inspect** command-line utility will list the pre-made elements availab
 
 So, lets see what formats **alsa** is expecting.  I type `gst-inspect alsasink` to see what it can do.
 
-> `Pad Templates:
->   SINK template: 'sink'
->     Availability: Always
->     Capabilities:
->       audio/x-raw-int
->              endianness: { 1234, 4321 }
->                  signed: { true, false }
->                   width: 32
->                   depth: 32
->                    rate: [ 1, 2147483647 ]
->                channels: [ 1, 2147483647 ]
+`Pad Templates:
+  SINK template: 'sink'
+    Availability: Always
+    Capabilities:
+      audio/x-raw-int
+             endianness: { 1234, 4321 }
+                 signed: { true, false }
+                  width: 32
+                  depth: 32
+                   rate: [ 1, 2147483647 ]
+               channels: [ 1, 2147483647 ]`
 ...
->       audio/x-raw-int
->                  signed: { true, false }
->                   width: 8
->                   depth: 8
->                    rate: [ 1, 2147483647 ]
->                channels: [ 1, 2147483647 ]`
-
-
+`      audio/x-raw-int
+                 signed: { true, false }
+                  width: 8
+                  depth: 8
+                   rate: [ 1, 2147483647 ]
+                channels: [ 1, 2147483647 ]`
