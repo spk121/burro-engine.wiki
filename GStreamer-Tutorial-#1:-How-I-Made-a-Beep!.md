@@ -25,38 +25,30 @@ The **gst-inspect** command-line utility will list the pre-made elements availab
 
 So, lets see what formats **alsa** is expecting.  I type `gst-inspect alsasink` to see what it can do.
 
-`Pad Templates:`
+    Pad Templates:
+      SINK template: 'sink'
+        Availability: Always
+        Capabilities:
+          audio/x-raw-int
+                 endianness: { 1234, 4321 }
+                     signed: { true, false }
+                      width: 32
+                      depth: 32
+                       rate: [ 1, 2147483647 ]
+                   channels: [ 1, 2147483647 ]
+          audio/x-raw-int
+                     signed: { true, false }
+                      width: 8
+                      depth: 8
+                       rate: [ 1, 2147483647 ]
+                   channels: [ 1, 2147483647 ]
+          audio/x-iec958
 
-`  SINK template: 'sink'`
+(Lots of extra info was removed for brevity.)
 
-`    Availability: Always`
+The important thing to see here is that for data that the Alsa module receives (or _sinks_ in GStreamer parlance) has to be of type `audio/x-raw-int` or `audio/x-iec958`, and it can only be of certain rates and bits-per-sample. `audio/x-raw-int` is GStreamer's internal representation of raw audio, basically an integer array of uncompressed PCM data.
 
-`    Capabilities:`
+The other terms should be pretty obvious.  `signed: { true, false }` shows that the data can be packed as either signed or unsigned integers.  `width` is the number of bits used to store one sample.  `depth` is the number of bits that are actually significant, and is usually the same as `width`.  `rate` is the sampling rate of the data, so numbers between 8,000 and 50,000 would be expected.  `channels` is the number of channels that this data contains: 1 for mono, 2 for stereo, etc.
 
-`      audio/x-raw-int`
+Sweet.  Now I need to create some `audio/x-raw-int` data to ship to the Alsa receiver.  This is actually harder than it sounds.
 
-`             endianness: { 1234, 4321 }`
-
-`                 signed: { true, false }`
-
-`                  width: 32`
-
-`                  depth: 32`
-
-`                   rate: [ 1, 2147483647 ]`
-
-`               channels: [ 1, 2147483647 ]`
-
-...
-
-`      audio/x-raw-int`
-
-`                 signed: { true, false }`
-
-`                  width: 8`
-
-`                  depth: 8`
-
-`                   rate: [ 1, 2147483647 ]`
-
-`                channels: [ 1, 2147483647 ]`
