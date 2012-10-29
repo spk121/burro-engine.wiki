@@ -10,3 +10,38 @@ OK.  A slight exaggeration.  GStreamer is complicated because it is not an audio
 
 To ask it to do something as trivial as playing a raw audio wave is almost beneath its dignity, and it lets you know that by requiring you to build an entire audio framework to do anything at all.
 
+## GStreamer 101
+
+Hopefully you've looked at GStreamer's tutorial docs.  The explain the basic construction of a GStreamer app.  In essence, to make GStreamer make some audio, you have to create a set of _elements_ and string them together in a _pipeline_.  Ideally, in the 'beep' case, you'd only have to use the minimum number of elements, which is two.
+
+1. An element that takes the in-memory representation of a beep and convert it into a GStreamer audio source
+2. An element that receives the GStreamer audio source and sends it to the speakers
+
+It isn't always obvious what connections you can make in a pipeline.  To hook up one element to another, you need to make sure they have a data representation in common.  You can't send a JPEG to the speaker, and you can't send audio to the screen, for example.  Neighboring elements need to speak the same language.
+
+Like any GStreamer pipeline, it is usually easiest to start at the end.  And in my case, the end for me is ALSA, the Advanced Linux Sound Architecture.  The ALSA library is the lowest level of the sound stack that any programmer would want to deal with.  It pushes sound to the Linux kernel and out through the sound card.  Most fairly recent Linux boxes with sound cards can be addressed using the ALSA API and library.  But I'm not coding ALSA at all.  I'm letting GStreamer deal with ALSA using its ALSA module.  But the important thing here is to see what data representations the ALSA element is expecting.
+
+The **gst-inspect** command-line utility will list the pre-made elements available on your box.  On my box **gst-inspect** shows that I have a module called **alsa** that has an element called **alsasink**.  That's going to be the end of my pipeline.  It will ship my sound to the soundcard.
+
+So, lets see what formats **alsa** is expecting.  I type `gst-inspect alsasink` to see what it can do.
+
+> Pad Templates:
+>   SINK template: 'sink'
+>     Availability: Always
+>     Capabilities:
+>       audio/x-raw-int
+>              endianness: { 1234, 4321 }
+>                  signed: { true, false }
+>                   width: 32
+>                   depth: 32
+>                    rate: [ 1, 2147483647 ]
+>                channels: [ 1, 2147483647 ]
+...
+>       audio/x-raw-int
+>                  signed: { true, false }
+>                   width: 8
+>                   depth: 8
+>                    rate: [ 1, 2147483647 ]
+>                channels: [ 1, 2147483647 ]
+
+
