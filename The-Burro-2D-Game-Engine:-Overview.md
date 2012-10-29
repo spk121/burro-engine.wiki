@@ -25,6 +25,6 @@ It is always hard to decided the division of labor between the engine and the ga
 ***
 
 ## Tutorials and Lessons Learned
-* GStreamer Tutorial #1: How I Made a Beep!
+* [GStreamer Tutorial #1: How I Made a Beep!](https://github.com/spk121/burro-engine/wiki/GStreamer-Tutorial-%231:-How-I-Made-a-Beep!)
 
 
