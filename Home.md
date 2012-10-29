@@ -1,4 +1,9 @@
-# The Burro 2D Game Engine
+## The Burro 2D Game Engine
+
+### Tutorial
+* [GStreamer Tutorial #1: How I Made a Beep!](https://github.com/spk121/burro-engine/wiki/GStreamer-Tutorial-%231:-How-I-Made-a-Beep!)
+### Design Docs
+* TBD
 
 The Burro 2D Game Engine will be a simple game engine written in C.  It intends to provide functionality simiar to that of the old Game Boy Advance.  It is intended to run on systems that provide the GNOME SDK, which includes most GNU/Linux systems, and possibly Microsoft Windows.
 
@@ -22,8 +27,5 @@ The only external dependencies will be libc, libdl, and the Gnome SDK.
 
 It is always hard to decided the division of labor between the engine and the game.  In this case, most functionality will be the responsibility of the game.  The engine will restrict itself to only the video rendering, audio playback and controller input.  Everything else will be the responsibility of the game.
 
-***
 
-## Tutorials and Lessons Learned
-* [GStreamer Tutorial #1: How I Made a Beep!](https://github.com/spk121/burro-engine/wiki/GStreamer-Tutorial-%231:-How-I-Made-a-Beep!)
 
