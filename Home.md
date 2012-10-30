@@ -1,10 +1,11 @@
 ## The Burro 2D Game Engine
 
-### Tutorial
-* [GStreamer Tutorial #1: How I Made a Beep!](https://github.com/spk121/burro-engine/wiki/GStreamer-Tutorial-%231:-How-I-Made-a-Beep!)
+### Devel Docs
+* [Burro API](https://github.com/spk121/burro-engine/wiki/Burro-API)
 
-### Design Docs
-* TBD
+
+### Notes and Lessons Learned
+* [GStreamer Tutorial #1: How I Made a Beep!](https://github.com/spk121/burro-engine/wiki/GStreamer-Tutorial-%231:-How-I-Made-a-Beep!)
 
 ***
 
