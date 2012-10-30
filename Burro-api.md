@@ -25,7 +25,17 @@ The `engine_t` has a set of callback function pointers.  If they are not NULL, t
 
 ### Global State
 * `_Bool blank` - when true, video consists only of the `bg_color`, which may be modified by `color_swap` and `brightness`
-* `uint32_t bg_color` - a 32-bit representation of a color.  If `color_swap == TRUE` it is BGRA, otherwise it is RGBA.
+* `uint32_t bg_color` - a 32-bit colorval that is the bottom-most layer in the drawing model, beneath all backgrounds and sprites.  If `color_swap == TRUE` it is BGRA, otherwise it is RGBA.
 * `double brightness` - a value between 0.0 and 1.0 that modifies all colors in the game.  Used for fade-in an fade-out effects.
 * `_Bool color_swap` - if TRUE, all 32-bit color values are presumed to be encoded as BGRA.  If FALSE, they are RGBA.
+
+### Background Layers
+For each of the four background layers, there are the following properties
+* `_Bool enable` - if TRUE, this layer is drawn.  If FALSE, this layer is not drawn and is transparent.
+* `enum bg_mode_t mode` - basic mode of this layer, BG_MODE_MAP_AND_TILE, BG_MODE_INDEXED_BITMAP, BG_MODE_TRUE_COLOR_BITMAP
+* `int priority` - the _z-level_ of this layer. Foreground is 0.  Background is 3.
+* `int center_x, center_y` - the location of the center of this layer in screen coordinates
+* `int center_i, center_j` - the row and column of the pixel that is the center of this layer in bitmap coordinates
+* `double expansion` - the resizing factor of the background when drawn on the screen. 1.0 means one bitmap pixel is the same size as one screen pixel. 2.0 means one bitmap pixel takes up two screen pixels.
+* `double rotation` - the rotation angle of the background around its center, in radians.
 
