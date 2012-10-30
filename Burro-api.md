@@ -6,12 +6,13 @@ Think of them as registers: some of the C structure's elements are read-only.  S
 
 The engine is connected to the game using callback functions.  The engine has a set of hooks for callback functions.  The engine will call the callbacks every frame or so to allow the game to update its state.  The game can then modify the big `engine_t`.
 
-`engine_t` has six sections
+`engine_t` has seven sections
 * Callback functions
 * Global state flags
 * Background layers
 * Sprite objects
 * Shared timers
+* Audio 
 * Keyboard and controller state
 
 ### Callback functions
@@ -21,3 +22,10 @@ The `engine_t` has a set of callback function pointers.  If they are not NULL, t
 * `_Bool on_draw_complete(double delta_time_milliseconds)` is called by the VIDEO thread just after the screen is drawn.  It is called once per frame.  It is passed the number of milliseconds since it was last called.  Use this to update your FPS counters and other such things. You can safely modify background and sprite data during this call. This function blocks the video rendering pipeline, so it needs to return quickly -- preferably within 8 milliseconds.
 * `_Bool on_timer_complete(int timer_ID)` is called by the TIMER thread whenever one of the game engine timers reaches zero.  This function does not block the video or audio pipelines and may occur during the drawing of a frame, so modifying the video or audio parameters mid-draw may create a glitchy frame.
 * `_Bool on_sound_complete(int channel_ID, double delta_time_milliseconds)` is called by the AUDIO thread whenever one of the six sound channels has finished playing its current note or sample.
+
+### Global State
+* `_Bool blank` - when true, video consists only of the `bg_color`, which may be modified by `color_swap` and `brightness`
+* `uint32_t bg_color` - a 32-bit representation of a color.  If `color_swap == TRUE` it is BGRA, otherwise it is RGBA.
+* `double brightness` - a value between 0.0 and 1.0 that modifies all colors in the game.  Used for fade-in an fade-out effects.
+* `_Bool color_swap` - if TRUE, all 32-bit color values are presumed to be encoded as BGRA.  If FALSE, they are RGBA.
+
