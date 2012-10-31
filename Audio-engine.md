@@ -54,3 +54,6 @@ The tone waveform is a square wave, but, it can be modified by tweaking the 'dut
 With respect to pitch and envelop, the noise channel is identical to the tone channels.  The only difference is in the waveform.  The tone channels' waveform is square with each period having a high value and a low value: high-low.  In the noise channel, each period is randomly either high-low, low-high, low-low, or high-high.
 
 ## The PCM Channels
+
+These channels just play 8-bit unsigned PCM data sampled at 44100 Hz.  Each channel has a maximum buffer of 23 seconds (which is 1 megabyte), so when trying to play a waveform of greater than 23 seconds, the Game will have to set up the `on_sound_complete` callback to the wave form segment by segment.
+
