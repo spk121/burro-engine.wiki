@@ -73,7 +73,9 @@ All 128 sprites share the same data store, which is an indexed bitmap sprite she
 * `uint32_t palette[]` - (Read/Write) A 256 element array of 32-bit RGBA color values.
 
 ## Audio
-There are six audio channels.  Three tone channels, one noise channel, and two PCM channels. See [Audio Engine](https://github.com/spk121/burro-engine/wiki/Audio-Engine)
+There are six audio channels.  Three tone channels, one noise channel, and two PCM channels. 
+
+See [Audio Engine](https://github.com/spk121/burro-engine/wiki/Audio-Engine) for more information.
 
 ### Tone
 
