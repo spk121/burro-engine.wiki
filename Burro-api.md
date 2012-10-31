@@ -55,3 +55,28 @@ For indexed bitmap backgrounds
 For true color bitmap backgrounds
 * `uint16_t height_in_pixels, width_in_pixels` - (Read/Write) Game sets this to the size of the background bitmap.
 * `uint32_t bmp[][]` - (Read/Write) A bitmap stored as a 2D array of 32-bit color values.
+
+### Sprite Objects
+For each of the 128 sprites, there are the following properties
+* `_Bool enable` - (Read/Write) If Game sets this TRUE, this sprite will be drawn
+* `int priority` - (Read/Write) The _z-level_ of this sprite: an integer between 0 and 3 inclusive.  Zero indicates the foreground layer.  Three indicates the background layer.  Default is 0.  If there is already a background at this z-level, the sprite is drawn over the background.  If two sprites overlap, sprite #0 is drawn on top of #1 is drawn on top of #2, etc.
+* `int sprite_width, sprite_height` - (Read/Write) The size of the sprite's bitmap in pixels
+* `int spritesheet_i, spritesheet_j` - (Read/Write) The location of the top-left corner of the sprite in the spritesheet bitmap that contains all the sprites.
+* `int center_x, center_y` - (Read/Write) The location of the sprite's hotspot on the screen
+* `int center_i, center_j` - (Read/Write) The location of the hotspot of the sprite on the sprite's bitmap. The location (0,0) is the top left corner of the sprite.
+* `double expansion` - (Read/Write) The resizing factor of the sprite when drawn on the screen. 1.0 means one bitmap pixel is the same size as one screen pixel. 2.0 means one bitmap pixel takes up two screen pixels.  Must be greater than 0.0.  Default is 1.0.
+* `double rotation` - (Read/Write) The rotation angle of the sprite about its hotspot, in radians.  Default is 1.0.
+
+All 128 sprites share the same data store, which is an indexed bitmap sprite sheet.
+* `uint16_t height_in_pixels, width_in_pixels` - (Read/Write) Game sets this to the size of the spritesheet bitmap.
+* `uint8_t bmp[][]` - (Read/Write) A bitmap stored as a 2D array of 8-bit values, where each 8-bit value is an index of a color in a color palette.
+* `uint32_t palette[]` - (Read/Write) A 256 element array of 32-bit RGBA color values.
+
+## Audio
+There are six audio channels.  Three tone channels, one noise channel, and two PCM channels.
+
+The three tone channels have the following properties
+FIXME
+
+The noise channel propeties are very similar to the tone channel properties
+FIXME
