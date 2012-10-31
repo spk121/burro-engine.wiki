@@ -73,10 +73,27 @@ All 128 sprites share the same data store, which is an indexed bitmap sprite she
 * `uint32_t palette[]` - (Read/Write) A 256 element array of 32-bit RGBA color values.
 
 ## Audio
-There are six audio channels.  Three tone channels, one noise channel, and two PCM channels.
+There are six audio channels.  Three tone channels, one noise channel, and two PCM channels. See [Audio Engine](https://github.com/spk121/burro-engine/wiki/Audio-Engine)
+
+### Tone
 
 The three tone channels have the following properties
-FIXME
+* `_Bool start_trigger` (Write Only) When Game sets the TRUE, on the next idle cycle, a waveform will be generated using this channels properties, and it will start playing on the channel.  Engine will set it FALSE once it has been handled.
+* `_Bool end_trigger` (Write Only) When Game sets this TRUE, the tone playing on this channel will end. Engine will set it false once it has been handled.
+* `_Bool playing` (Read Only)  Engine sets the true if a tone is being played on this channel.
+* `double d_attack, d_decay, d_release, d_total` - (Read/Write) The attack, decay, sustain, and total durations of the envelope.
+* `double a_attack, a_sustain` - (Read/Write) The attack and sustain amplitudes of the envelope.
+* `double f_initial, f_attack, f_sustain, f_final` - (Read/Write) The initial, attack, sustain, and release frequencies of the wave form.
+* `double duty` - (Read/Write) the ratio between duration of the high segment of the wave form to the total duration of the waveform.  0.0 to 1.0.  Default is 0.5.
 
-The noise channel propeties are very similar to the tone channel properties
-FIXME
+### Noise
+
+The noise channel has identical properties.
+
+### PCM
+
+The PCM channels have the following properties
+* `_Bool start_trigger` - (Write Only) When Game sets the TRUE, on the next idle cycle, this waveform will start playing on the channel.  Engine will set it FALSE once it has been handled.
+* `_Bool end_trigger` - (Write Only) When Game sets this TRUE, the waveform playing on this channel will end. Engine will set it false once it has been handled.
+* `_Bool playing` - (Read Only)  Engine sets the true if a tone is being played on this channel.
+* `uint8_t wav[]` - (Read/Write) The 44100Hz sampled unsigned 8-bit PCM data
