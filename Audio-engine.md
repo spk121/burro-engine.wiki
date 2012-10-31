@@ -27,3 +27,30 @@ The envelope of each note is a simple Attack Decay Sustain Release model.  There
 
 In our model, we ask for a total duration and then derive the sustain duration as total - (attack + delay + release).
 
+### The Tone Waveform
+
+The tone waveform is a square wave, but, it can be modified by tweaking the 'duty' parameter.  Duty, by default, is 50%.  At 50%, you get a square wave.  For larger values the duration of the 'high' will increase and the 'low' will decrease, leading to a note that is both more distorted and quieter in volume.
+
+    Duty 50%
+    +------+      +------+      
+    |      |      |      |
+           |      |      |      |
+           +------+      +------+
+
+    Duty 57%
+    +-------+     +-------+      
+    |       |     |       |
+            |     |       |     |
+            +-----+       +-----+
+
+    Duty 64%
+    +--------+    +--------+      
+    |        |    |        |
+             |    |        |    |
+             +----+        +----+
+
+## The Noise Channel
+
+With respect to pitch and envelop, the noise channel is identical to the tone channels.  The only difference is in the waveform.  The tone channels' waveform is square with each period having a high value and a low value: high-low.  In the noise channel, each period is randomly either high-low, low-high, low-low, or high-high.
+
+## The PCM Channels
