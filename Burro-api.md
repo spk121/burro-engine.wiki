@@ -99,3 +99,4 @@ The PCM channels have the following properties
 * `_Bool end_trigger` - (Write Only) When Game sets this TRUE, the waveform playing on this channel will end. Engine will set it false once it has been handled.
 * `_Bool playing` - (Read Only)  Engine sets the true if a tone is being played on this channel.
 * `uint8_t wav[]` - (Read/Write) The 44100Hz sampled unsigned 8-bit PCM data
+* `int length` - (Read/Write) The length of the PCM data
