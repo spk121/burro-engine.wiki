@@ -18,24 +18,40 @@ The engine is connected to the game using callback functions.  The engine has a 
 ### Callback functions
 
 The `engine_t` has a set of callback function pointers.  If they are not NULL, they will be called.  For each of the non-NULL callbacks, it should return TRUE if it changed the `engine_t` structure or FALSE if it did not.  
-* `_Bool on_idle_callback(double delta_time_milliseconds)` is called by the VIDEO thread whenever the system is idle.  It is passed the number of milliseconds since it was last called.  Use this to update your game logic.  It is called one or more times before drawing a frame.  You can safely modify background and sprite data during this call. This function blocks the video rendering pipeline, so it needs to return quickly -- preferably within 8 milliseconds.
-* `_Bool on_draw_complete(double delta_time_milliseconds)` is called by the VIDEO thread just after the screen is drawn.  It is called once per frame.  It is passed the number of milliseconds since it was last called.  Use this to update your FPS counters and other such things. You can safely modify background and sprite data during this call. This function blocks the video rendering pipeline, so it needs to return quickly -- preferably within 8 milliseconds.
-* `_Bool on_timer_complete(int timer_ID)` is called by the TIMER thread whenever one of the game engine timers reaches zero.  This function does not block the video or audio pipelines and may occur during the drawing of a frame, so modifying the video or audio parameters mid-draw may create a glitchy frame.
-* `_Bool on_sound_complete(int channel_ID, double delta_time_milliseconds)` is called by the AUDIO thread whenever one of the six sound channels has finished playing its current note or sample.
+* `_Bool on_idle(double delta_time_milliseconds)` - (Read/Write) When Game sets `on_idle` to a function pointer, Engine's video thread calls the function whenever the video system is idle.  Engine passes the number of milliseconds since it was last called.  Use this to update your game logic.  It is called one or more times before drawing a frame.  You can safely modify background and sprite data during this call. This function blocks the video rendering pipeline, so it needs to return quickly -- preferably within 8 milliseconds.  Default is NULL.
+* `_Bool on_draw_complete(double delta_time_milliseconds)` - (Read/Write) When Game sets `on_draw_complete` to a function pointer, Engine's video thread calls the function just after the screen is drawn.  It is called once per frame.  It is passed the number of milliseconds since it was last called.  Use this to update your FPS counters and other such things. You can safely modify background and sprite data during this call. This function blocks the video rendering pipeline, so it needs to return quickly -- preferably within 8 milliseconds. Default is NULL.
+* `_Bool on_timer_complete(int timer_ID)` - (Read/Write) When Game sets `on_timer_complete` to a function pointer, Engine's timer thread calls the function whenever one of the Engine's timers reaches zero.  This function does not block the video or audio pipelines and may occur during the drawing of a frame, so modifying the video or audio parameters mid-draw may create a glitchy frame.  Default is NULL.
+* `_Bool on_sound_complete(int channel_ID, double delta_time_milliseconds)` (Read/Write) When Game sets `on_sound_complete` to a function pointer, Game's audio thread calls the function whenever one of the six sound channels has finished playing its current note or sample.  Default is NULL.
 
 ### Global State
-* `_Bool blank` - when true, video consists only of the `bg_color`, which may be modified by `color_swap` and `brightness`
-* `uint32_t bg_color` - a 32-bit colorval that is the bottom-most layer in the drawing model, beneath all backgrounds and sprites.  If `color_swap == TRUE` it is BGRA, otherwise it is RGBA.
-* `double brightness` - a value between 0.0 and 1.0 that modifies all colors in the game.  Used for fade-in an fade-out effects.
-* `_Bool color_swap` - if TRUE, all 32-bit color values are presumed to be encoded as BGRA.  If FALSE, they are RGBA.
+* `_Bool blank` - (Read/Write) If Game sets this TRUE, Engine's video consists only of the `bg_color`, which may be modified by `color_swap` and `brightness`. Default is FALSE.
+* `uint32_t bg_color` - (Read/Write) A 32-bit colorval that is the bottom-most layer in the drawing model, beneath all backgrounds and sprites.  If `color_swap == TRUE` it is BGRA, otherwise it is RGBA.  Default is opaque black 0xff000000.
+* `double brightness` - (Read/Write) A value between 0.0 and 1.0 that modifies all colors in the game.  Used for fade-in an fade-out effects.
+* `_Bool color_swap` - (Read/Write) If TRUE, all 32-bit color values are presumed to be encoded as BGRA.  If FALSE, they are RGBA.
 
 ### Background Layers
 For each of the four background layers, there are the following properties
-* `_Bool enable` - if TRUE, this layer is drawn.  If FALSE, this layer is not drawn and is transparent.
-* `enum bg_mode_t mode` - basic mode of this layer, BG_MODE_MAP_AND_TILE, BG_MODE_INDEXED_BITMAP, BG_MODE_TRUE_COLOR_BITMAP
-* `int priority` - the _z-level_ of this layer. Foreground is 0.  Background is 3.
-* `int center_x, center_y` - the location of the center of this layer in screen coordinates
-* `int center_i, center_j` - the row and column of the pixel that is the center of this layer in bitmap coordinates
-* `double expansion` - the resizing factor of the background when drawn on the screen. 1.0 means one bitmap pixel is the same size as one screen pixel. 2.0 means one bitmap pixel takes up two screen pixels.
-* `double rotation` - the rotation angle of the background around its center, in radians.
+* `_Bool enable` - (Read/Write)  If TRUE, this background layer is drawn.  If FALSE, this layer is not drawn and is transparent.  Default is FALSE.
+* `enum bg_mode_t mode` - (Read/Write) The basic mode of this layer, BG_MODE_UNKNOWN, BG_MODE_MAP_AND_TILE, BG_MODE_INDEXED_BITMAP, BG_MODE_TRUE_COLOR_BITMAP.  Default is BG_MODE_UNKNOWN.
+* `int priority` - (Read/Write) The _z-level_ of this layer: an integer between 0 and 3 inclusive.  Zero indicates the foreground layer.  Three indicates the background layer.  Default is 3.
+* `int center_x, center_y` - (Read/Write) The location of the hot-spot of this layer in screen coordinates.  Default is (0,0).
+* `int center_i, center_j` - (Read/Write) The row and column of the pixel that is the hot-spot of this layer in bitmap coordinates.  Default is (0,0).
+* `double expansion` - (Read/Write) The resizing factor of the background when drawn on the screen. 1.0 means one bitmap pixel is the same size as one screen pixel. 2.0 means one bitmap pixel takes up two screen pixels.  Must be greater than 0.0.  Default is 1.0.
+* `double rotation` - the rotation angle of the background around its center, in radians.  Default is 1.0.
 
+The background layer data depends on which of the three background modes is set: map-and-tile, indexed bitmap, or true color bitmap.
+
+For map-and-tile backgrounds.
+* `uint16_t map_height_in_tiles, map_width_in_tiles` - (Read/Write) Game sets this to size of the map.
+* `uint16_t map[][]` - (Read/Write) An array of integers where each integer is the index of a tile that will appear in the background at that tile location.  Each value is 0 to 1023.
+* `uint8_t tiles[][]` - (Read/Write) A bitmap stored as a 2D array of 8-bit values, where each 8-bit value is an index of a color in a color palette.  Tile #0 is the top-left square of the array.  Tile #1 is to the right of Tile #0. The next row begins with Tile #32.  The whole array is 32x32 tiles, where each tile is NxN pixels.
+* `uint32_t palette[]` - (Read/Write) A 256 element array of 32-bit RGBA color values.
+
+For indexed bitmap backgrounds
+* `uint16_t height_in_pixels, width_in_pixels` - (Read/Write) Game sets this to the size of the background bitmap.
+* `uint8_t bmp[][]` - (Read/Write) A bitmap stored as a 2D array of 8-bit values, where each 8-bit value is an index of a color in a color palette.
+* `uint32_t palette[]` - (Read/Write) A 256 element array of 32-bit RGBA color values.
+
+For true color bitmap backgrounds
+* `uint16_t height_in_pixels, width_in_pixels` - (Read/Write) Game sets this to the size of the background bitmap.
+* `uint32_t bmp[][]` - (Read/Write) A bitmap stored as a 2D array of 32-bit color values.
