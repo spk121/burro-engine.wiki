@@ -76,18 +76,92 @@ First, I'll make an 8-bit unsigned array containing a square wave at 440 Hz samp
 
 My beep will be 2 seconds long, so it will have 44000 samples.
 
+    #include <stdint.h>
+    #include <gst/gst.h>
+    #include <gio/gio.h>
+
+    #define SAMPLE_RATE 22000
+    #define FREQ 440
+    #define DURATION 2
+    #define LEN (SAMPLE_RATE * DURATION)
+
+    int main (int argc, char ** argv)
+    {
+    	int i;
+     	uint8_t *wave;
+    	GMemoryInputStream *mistream;
+    	GstElement *source, *sink, *pipeline;
+    	GstPad *sourcepad;
+    	GMainLoop *loop;
+
+    	gst_init (&argc, &argv);
+
+    	wave = g_new (uint8_t, LEN);
+    	for (i = 0; i < LEN; i ++)
+    	{
+    		if (i % 50 < 25)
+    			wave[i] = 255;
+    		else
+    			wave[i] = 0;
+    	}
+
 Next, I'll package my data as a GIO stream.
+
+    	mistream = G_MEMORY_INPUT_STREAM(g_memory_input_stream_new_from_data(wave,
+									     LEN,
+									     (GDestroyNotify) g_free))
 
 Then, I'll create my GStreamer source using this GIO stream.
 
+    	g_object_set (G_OBJECT (source), "stream", G_INPUT_STREAM (mistream), NULL);
+
 It is vital that I explicitly state the properties of the data in the stream.  For raw binary data, GStreamer has no way of knowing what kind of data it is unless I tell it.
+
+    	sourcepad = gst_element_get_static_pad(source, "src");
+	gst_pad_set_caps (sourcepad,
+			  gst_caps_new_simple ("audio/x-raw-int",
+					       "rate", G_TYPE_INT, 22000,
+					       "channels", G_TYPE_INT, 1,
+					       "width", G_TYPE_INT, 8,
+					       "depth", G_TYPE_INT, 8,
+					       "signed", G_TYPE_BOOLEAN, FALSE,
+					       NULL));
+	gst_object_unref (sourcepad)
+
 
 Next, I create the Alsa element.
 
+    	sink = gst_element_factory_make ("alsasink", "sink");
+
 These get packaged into a pipeline.  I already know that my `giostreamsrc` will connect with the `alsasink` because I've checked the data types that `alsasink` will receive and I know that I'm sending it one of those data types.
+
+    	pipeline = gst_pipeline_new ("beep-player");
+
+    	gst_bin_add_many (GST_BIN (pipeline),
+    			  source, sink, NULL);
+    	gst_element_link_many (source, sink, NULL);
+    	gst_element_set_state (pipeline, GST_STATE_PLAYING)
 
 The GLib main loop manages all the traffic, so I have to connect my pipeline to the main loop.
 
-Then, when I kick off the main loop, it plays the sound.
+	loop = g_main_loop_new (NULL, FALSE);
+	g_timeout_add (2500, (GSourceFunc) timer_callback, loop);
+	g_main_loop_run (loop);
+
+	gst_element_set_state (pipeline, GST_STATE_NULL);
+
+	gst_object_unref (GST_OBJECT (pipeline));
+	g_main_loop_unref (loop);
+
+	return 0;
+    }
+
+Then, when I kick off the main loop, it plays the sound.  The main loop would never return because nothing is calling `g_main_loop_quit`.  I add a timer to call a function `timer_callback` to kill the program after 2.5 seconds.
+
+    int timer_callback (const void *data)
+    {
+    	g_main_loop_quit ((GMainLoop *) data);
+    	return FALSE;
+    }
 
 The complete code for this test is in the Project Burro tree as experiment/gstreamer-beep.c
