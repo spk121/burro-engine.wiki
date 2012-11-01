@@ -58,5 +58,9 @@ An array of 8-bit color indices.  Each index references a 256-color palette of 3
 
 ### Map and Tile
 
-An
+An array of 16-bit indices.  Each index references an 8 by 8 pixel tile in a spritesheet.
+
+The spritesheet is a 32 by 32 tile (256 pixel by 256) indexed bitmap, where each element is an 8-bit color index.  Each index references a 256-color palette of 32-bit RGBA values.
+
+
 
