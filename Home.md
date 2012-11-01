@@ -4,6 +4,7 @@
 * [Burro API](https://github.com/spk121/burro-engine/wiki/Burro-API)
 * [Video Engine](https://github.com/spk121/burro-engine/wiki/Video-Engine)
 * [Audio Engine](https://github.com/spk121/burro-engine/wiki/Audio-Engine)
+* [Timing](https://github.com/spk121/burro-engine/wiki/Timing)
 
 ### Notes and Lessons Learned
 * [GStreamer Tutorial #1: How I Made a Beep!](https://github.com/spk121/burro-engine/wiki/GStreamer-Tutorial-%231:-How-I-Made-a-Beep!)
