@@ -2,6 +2,7 @@
 
 ### Devel Docs
 * [Burro API](https://github.com/spk121/burro-engine/wiki/Burro-API)
+* [Video Engine](https://github.com/spk121/burro-engine/wiki/Video-Engine)
 * [Audio Engine](https://github.com/spk121/burro-engine/wiki/Audio-Engine)
 
 ### Notes and Lessons Learned
