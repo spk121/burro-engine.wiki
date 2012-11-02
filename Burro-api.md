@@ -7,17 +7,17 @@ Think of them as registers: some of the C structure's elements are read-only.  S
 The engine is connected to the game using callback functions.  The engine has a set of hooks for callback functions.  The engine will call the callbacks every frame or so to allow the game to update its state.  The game can then modify the big `engine_t`.
 
 `engine_t` has seven sections
-* [Callback functions][]
-* Global state flags
-* Background layers
-* Sprite objects
-* Shared timers
-* Audio 
-* Keyboard and controller state
+* [Callback functions](#callback)
+* [Global state flags](#state)
+* [Background layers](#background)
+* [Sprite objects](#sprite)
+* [Shared timers](#timer)
+* [Audio engine](#audio) 
+* [Keyboard and controller state](#keyboard)
 
-There are also a small list of functions.
+There are also a small list of [functions](#function).
 
-### Callback functions
+### <a id="callback"></a>Callback functions
 
 The `engine_t` has a set of callback function pointers.  If they are not NULL, they will be called.  For each of the non-NULL callbacks, it should return TRUE if it changed the `engine_t` structure or FALSE if it did not.  
 * `_Bool on_idle(double delta_time_milliseconds)` - (Read/Write) When Game sets `on_idle` to a function pointer, Engine's video thread calls the function whenever the video system is idle.  Engine passes the number of milliseconds since it was last called.  Use this to update your game logic.  It is called one or more times before drawing a frame.  You can safely modify background and sprite data during this call. This function blocks the video rendering pipeline, so it needs to return quickly -- preferably within 8 milliseconds.  Default is NULL.
@@ -25,13 +25,13 @@ The `engine_t` has a set of callback function pointers.  If they are not NULL, t
 * `_Bool on_timer_complete(int timer_ID)` - (Read/Write) When Game sets `on_timer_complete` to a function pointer, Engine's timer thread calls the function whenever one of the Engine's timers reaches zero.  This function does not block the video or audio pipelines and may occur during the drawing of a frame, so modifying the video or audio parameters mid-draw may create a glitchy frame.  Default is NULL.
 * `_Bool on_sound_complete(int channel_ID, double delta_time_milliseconds)` (Read/Write) When Game sets `on_sound_complete` to a function pointer, Game's audio thread calls the function whenever one of the six sound channels has finished playing its current note or sample.  Default is NULL.
 
-### Global State
+### <a id="state"></a>Global State
 * `_Bool blank` - (Read/Write) If Game sets this TRUE, Engine's video consists only of the `bg_color`, which may be modified by `color_swap` and `brightness`. Default is FALSE.
 * `uint32_t bg_color` - (Read/Write) A 32-bit colorval that is the bottom-most layer in the drawing model, beneath all backgrounds and sprites.  If `color_swap == TRUE` it is BGRA, otherwise it is RGBA.  Default is opaque black 0xff000000.
 * `double brightness` - (Read/Write) A value between 0.0 and 1.0 that modifies all colors in the game.  Used for fade-in an fade-out effects.
 * `_Bool color_swap` - (Read/Write) If TRUE, all 32-bit color values are presumed to be encoded as BGRA.  If FALSE, they are RGBA.
 
-### Background Layers
+### <a id="background"></a>Background Layers
 For each of the four background layers, there are the following properties
 * `_Bool enable` - (Read/Write)  If TRUE, this background layer is drawn.  If FALSE, this layer is not drawn and is transparent.  Default is FALSE.
 * `enum bg_mode_t mode` - (Read/Write) The basic mode of this layer, BG_MODE_UNKNOWN, BG_MODE_MAP_AND_TILE, BG_MODE_INDEXED_BITMAP, BG_MODE_TRUE_COLOR_BITMAP.  Default is BG_MODE_UNKNOWN.
@@ -58,7 +58,7 @@ For true color bitmap backgrounds
 * `uint16_t height_in_pixels, width_in_pixels` - (Read/Write) Game sets this to the size of the background bitmap.
 * `uint32_t bmp[][]` - (Read/Write) A bitmap stored as a 2D array of 32-bit color values.
 
-### Sprite Objects
+### <a id="callback"></a>Sprite Objects
 For each of the 128 sprites, there are the following properties
 * `_Bool enable` - (Read/Write) If Game sets this TRUE, this sprite will be drawn
 * `int priority` - (Read/Write) The _z-level_ of this sprite: an integer between 0 and 3 inclusive.  Zero indicates the foreground layer.  Three indicates the background layer.  Default is 0.  If there is already a background at this z-level, the sprite is drawn over the background.  If two sprites overlap, sprite #0 is drawn on top of #1 is drawn on top of #2, etc.
@@ -74,7 +74,9 @@ All 128 sprites share the same data store, which is an indexed bitmap sprite she
 * `uint8_t bmp[][]` - (Read/Write) A bitmap stored as a 2D array of 8-bit values, where each 8-bit value is an index of a color in a color palette.
 * `uint32_t palette[]` - (Read/Write) A 256 element array of 32-bit RGBA color values.
 
-## Audio
+## <a id="timer"></a>Timers
+
+## <a id="audio"></a>Audio
 There are six audio channels.  Three tone channels, one noise channel, and two PCM channels. 
 
 See [Audio Engine](https://github.com/spk121/burro-engine/wiki/Audio-Engine) for more information.
@@ -102,3 +104,7 @@ The PCM channels have the following properties
 * `_Bool playing` - (Read Only)  Engine sets the true if a tone is being played on this channel.
 * `uint8_t wav[]` - (Read/Write) The 44100Hz sampled unsigned 8-bit PCM data
 * `int length` - (Read/Write) The length of the PCM data
+
+## <a id="keyboard"></a>Keyboard and Controller State
+
+## <a id="function"></a>Functions
