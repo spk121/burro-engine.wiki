@@ -29,9 +29,15 @@ What GTK does have is _paint on idle_.  It draws to the screen when it isn't oth
         |
         |  idle           +----------------+
         +---------------->| idle callback  |
-                          |                |
+                          | (update game)  |
                           +----------------+
                              |                                        +----------------------+
                              +--------------------------------------->| grab drawing context |
                                 (if time since last draw > 1/RATE)    |    and do paint      |
                                                                       +----------------------+
+
+The main loop serializes window, timer, key and controller events and deals with the one at a time.  If it runs out of events to process, it calls idle.  It only updates is visual representation on idle.
+
+The time between calls to the idle callback can vary depending on how long the previous idle event took and how many timer, window, key, and controller events the main loop has to deal with.  If the idle callback takes too long, framerate will drop.  For example, grabbing a window and moving it around with the mouse will always kill framerate, since the main loop is flooded with window events.
+
+Note that the key/controller and window-state callbacks are private to Engine.  Game should not hook to them.
