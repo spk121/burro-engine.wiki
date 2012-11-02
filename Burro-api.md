@@ -108,3 +108,5 @@ The PCM channels have the following properties
 ## <a id="keyboard"></a>Keyboard and Controller State
 
 ## <a id="function"></a>Functions
+
+* `void engine_initialize (int *argc, char ***argv, char *title)` - creates the GTK window and initializes the global `engine_t` structure `e`.
