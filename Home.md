@@ -1,7 +1,7 @@
 ## The "Project Burro" 2D Game Engine
 
 ### Devel Docs
-* [Burro API](https://github.com/spk121/burro-engine/wiki/Burro-API)
+* [Project Burro API](https://github.com/spk121/burro-engine/wiki/Burro-API)
 * [Video Engine](https://github.com/spk121/burro-engine/wiki/Video-Engine)
 * [Audio Engine](https://github.com/spk121/burro-engine/wiki/Audio-Engine)
 * [Timing](https://github.com/spk121/burro-engine/wiki/Timing)
