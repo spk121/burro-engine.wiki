@@ -7,13 +7,15 @@ Think of them as registers: some of the C structure's elements are read-only.  S
 The engine is connected to the game using callback functions.  The engine has a set of hooks for callback functions.  The engine will call the callbacks every frame or so to allow the game to update its state.  The game can then modify the big `engine_t`.
 
 `engine_t` has seven sections
-* Callback functions
+* [Callback functions][]
 * Global state flags
 * Background layers
 * Sprite objects
 * Shared timers
 * Audio 
 * Keyboard and controller state
+
+There are also a small list of functions.
 
 ### Callback functions
 
