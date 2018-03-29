@@ -1,5 +1,10 @@
 ## The "Project Burro" 2D Game Engine
 
+**EVERYTHING HERE IS OBSOLETE, THIS PROJECT IS BEING PIVOTED TO A NEW IDEA**
+
+
+
+
 ### Devel Docs
 * [Project Burro API](https://github.com/spk121/burro-engine/wiki/Burro-API)
 * [Video Engine](https://github.com/spk121/burro-engine/wiki/Video-Engine)
